@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soutenance Solidarithon 2025 — Marine, Antoine, Corentin & Matthieu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --uganda: #D4A017; --uganda-dark: #8B6914; --uganda-light: #FDF3D7;
+    --japan: #BC002D; --japan-light: #FFF0F3;
+    --teal: #0B7A6E; --teal-light: #E6F4F2;
+    --ink: #1A1A2E; --muted: #5A5A72; --border: #E8E4DC; --bg: #FAFAF7; --white: #FFFFFF;
+    --marine: #0B8A84; --marine-bg: rgba(92,224,216,0.1); --marine-border: rgba(92,224,216,0.35);
+    --antoine: #8B6200; --antoine-bg: rgba(240,165,0,0.1); --antoine-border: rgba(240,165,0,0.35);
+    --corentin: #6B21A8; --corentin-bg: rgba(192,132,252,0.1); --corentin-border: rgba(192,132,252,0.35);
+    --matthieu: #065F46; --matthieu-bg: rgba(110,231,183,0.1); --matthieu-border: rgba(110,231,183,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; }
+  nav a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--muted); padding: 14px 20px; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; }
+  nav a:hover, nav a.active { color: var(--uganda-dark); border-bottom-color: var(--uganda); }
+
+  .hero { background: linear-gradient(135deg, #1A1A2E 0%, #2D1B69 50%, #1A1A2E 100%); color: white; padding: 72px 48px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 280px; height: 280px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); border-radius: 50%; }
+  .hero-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--uganda); background: rgba(212,160,23,0.15); border: 1px solid rgba(212,160,23,0.3); padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 5vw, 52px); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+  .hero h1 span { color: var(--uganda); }
+  .hero p { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 28px; }
+  .team-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; border: 1px solid; }
+  .chip.m { color: #5CE0D8; border-color: rgba(92,224,216,0.4); background: rgba(92,224,216,0.08); }
+  .chip.a { color: #F0A500; border-color: rgba(240,165,0,0.4); background: rgba(240,165,0,0.08); }
+  .chip.c { color: #C084FC; border-color: rgba(192,132,252,0.4); background: rgba(192,132,252,0.08); }
+  .chip.ma { color: #6EE7B7; border-color: rgba(110,231,183,0.4); background: rgba(110,231,183,0.08); }
+
+  section { padding: 60px 48px; max-width: 1100px; margin: 0 auto; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 34px); font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .section-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 36px; }
+
+  /* SPEAKER TAG */
+  .stag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+  .stag.m  { background: var(--marine-bg);  color: var(--marine);  border: 1px solid var(--marine-border); }
+  .stag.a  { background: var(--antoine-bg); color: var(--antoine); border: 1px solid var(--antoine-border); }
+  .stag.c  { background: var(--corentin-bg);color: var(--corentin);border: 1px solid var(--corentin-border); }
+  .stag.ma { background: var(--matthieu-bg);color: var(--matthieu);border: 1px solid var(--matthieu-border); }
+  .stag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .stag.m::before  { background: #5CE0D8; }
+  .stag.a::before  { background: #F0A500; }
+  .stag.c::before  { background: #C084FC; }
+  .stag.ma::before { background: #6EE7B7; }
+
+  /* LEGEND */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; padding: 14px 20px; background: white; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; }
+  .ldot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* SPEEDBOAT */
+  .sb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .sb-card { border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
+  .sb-card.wind   { background: linear-gradient(135deg,#E6F4F2,#fff); border-color:#0B7A6E33; }
+  .sb-card.anchor { background: linear-gradient(135deg,#FFF0F3,#fff); border-color:#BC002D33; }
+  .sb-card.island { background: linear-gradient(135deg,#FDF3D7,#fff); border-color:#D4A01733; }
+  .sb-card.rocks  { background: linear-gradient(135deg,#F0EEFF,#fff); border-color:#6B5CE733; }
+  .sb-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 10px; }
+  .sb-icon.wi { background:#0B7A6E; } .sb-icon.an { background:#BC002D; } .sb-icon.is { background:#D4A017; } .sb-icon.ro { background:#6B5CE7; }
+  .sb-card h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+  .sb-card ul { padding-left: 16px; } .sb-card li { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 4px; }
+
+  /* BD */
+  .bd-wrap { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; background: var(--ink); border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .bd-p { background: #fff; padding: 18px; position: relative; min-height: 170px; }
+  .bd-p.wide { grid-column: span 2; }
+  .bd-num { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 900; color: var(--border); position: absolute; bottom: 8px; right: 12px; line-height: 1; }
+  .bd-t { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+  .bd-p p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .bd-p strong { color: var(--ink); font-weight: 600; }
+  .bd-em { font-size: 24px; margin: 6px 0; }
+  .teal .bd-t { background: var(--teal-light); color: var(--teal); }
+  .ug   .bd-t { background: var(--uganda-light); color: var(--uganda-dark); }
+  .jp   .bd-t { background: var(--japan-light); color: var(--japan); }
+  .ink2 .bd-t { background: #EEEEFF; color: #3B3B8A; }
+  .gr   .bd-t { background: #EDFBEA; color: #1E7B1B; }
+
+  /* AVATAR */
+  .av-layout { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+  .av-card { background: var(--japan-light); border: 1px solid #BC002D22; border-radius: 20px; padding: 24px; text-align: center; position: sticky; top: 80px; }
+  .av-portrait { width: 90px; height: 90px; background: linear-gradient(135deg,#BC002D,#8B0020); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 14px; box-shadow: 0 8px 24px rgba(188,0,45,0.2); }
+  .av-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .av-role { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+  .av-badge { display: inline-block; background: var(--japan); color: white; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 18px; }
+  .av-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .st-box { background: white; border-radius: 8px; padding: 9px; border: 1px solid var(--border); }
+  .st-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 2px; }
+  .st-val { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .st-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 4px; overflow: hidden; }
+  .st-fill { height: 100%; border-radius: 2px; background: var(--japan); }
+
+  .dim-block { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 14px; }
+  .dim-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .dim-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .dim-score { font-family: 'DM Mono', monospace; font-size: 20px; color: var(--japan); }
+  .dim-bar { height: 7px; background: var(--border); border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
+  .dim-fill { height: 100%; background: linear-gradient(90deg,#BC002D,#FF4D6D); border-radius: 4px; }
+  .dim-sc { background: #FFF8F9; border-left: 3px solid var(--japan); border-radius: 0 8px 8px 0; padding: 12px 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .dim-sc strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .barna-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px; }
+  .barna-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .barna-card h4 { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 7px; display: flex; align-items: flex-start; gap: 6px; }
+  .bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--japan); flex-shrink: 0; margin-top: 3px; }
+  .barna-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* SCRIPT */
+  .script-box { background: var(--ink); color: white; border-radius: 14px; padding: 28px; margin-top: 28px; }
+  .script-box h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 16px; color: var(--uganda); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; }
+  .sp-block { display: flex; gap: 14px; margin-bottom: 18px; }
+  .sp-who { width: 110px; flex-shrink: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+  .sp-who.m  { color: #5CE0D8; } .sp-who.a  { color: #F0A500; } .sp-who.c  { color: #C084FC; } .sp-who.ma { color: #6EE7B7; }
+  .sp-text { font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.7; flex: 1; border-left: 2px solid rgba(255,255,255,0.1); padding-left: 14px; }
+  .timer { font-size: 11px; font-family: 'DM Mono', monospace; background: rgba(212,160,23,0.15); color: var(--uganda); padding: 3px 10px; border-radius: 4px; margin-bottom: 16px; display: inline-block; }
+
+  /* TIP */
+  .tip { background: linear-gradient(135deg,#FDF3D7,#FFFDF5); border: 1px solid var(--uganda); border-radius: 10px; padding: 18px 22px; margin-top: 20px; }
+  .tip h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--uganda-dark); margin-bottom: 10px; }
+  .tip ul { padding-left: 16px; } .tip li { font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+
+  /* Q&A */
+  .qa { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 10px; background: white; }
+  .qa-q { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .qa-a { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    section { padding: 36px 20px; } .hero { padding: 44px 20px; }
+    .sb-grid { grid-template-columns: 1fr; }
+    .bd-wrap { grid-template-columns: 1fr; } .bd-p.wide { grid-column: 1; }
+    .av-layout { grid-template-columns: 1fr; } .av-card { position: static; }
+    .barna-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#intro" class="active">🎤 Intro</a>
+  <a href="#speedboat">⚓ SpeedBoat</a>
+  <a href="#creativite">✏️ Créativité</a>
+  <a href="#diversite">🇯🇵 Diversité</a>
+  <a href="#script">📋 Script</a>
+  <a href="#qa">❓ Q&A</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Solidarithon 2025 · IESEG</div>
+  <h1>Maintenir les enfants<br>à l'école en <span>Ouganda</span></h1>
+  <p>Soutenance orale · 40 minutes · Présentiel</p>
+  <div class="team-chips">
+    <span class="chip m">🌊 Marine</span>
+    <span class="chip a">🔆 Antoine</span>
+    <span class="chip c">💫 Corentin</span>
+    <span class="chip ma">🌿 Matthieu</span>
+  </div>
+</div>
+
+<div style="max-width:1100px; margin:28px auto 0; padding:0 48px;">
+  <div class="legend">
+    <span style="font-size:12px;color:var(--muted);font-weight:500;">Qui parle :</span>
+    <div class="legend-item"><div class="ldot" style="background:#5CE0D8"></div>Marine</div>
+    <div class="legend-item"><div class="ldot" style="background:#F0A500"></div>Antoine</div>
+    <div class="legend-item"><div class="ldot" style="background:#C084FC"></div>Corentin</div>
+    <div class="legend-item"><div class="ldot" style="background:#6EE7B7"></div>Matthieu</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="section-label">Mise en place · 2 minutes</div>
+  <div class="section-title">Introduction percutante</div>
+  <div class="section-subtitle">Accrocher le jury dès la première phrase</div>
+
+  <div class="script-box">
+    <h3>🎤 Script d'introduction</h3>
+    <div class="timer">0:00 → 2:00</div>
+    <div class="sp-block">
+      <div class="sp-who a">Antoine 🔆</div>
+      <div class="sp-text">
+        <em style="color:rgba(255,255,255,0.4);font-size:12px;">(à dire en live, face au jury, sans notes)</em><br><br>
+        "En Ouganda, 30 % des enfants quittent l'école avant la fin du primaire. Pas par manque d'envie. Par manque de moyens, de soutien, parfois d'espoir. Pendant le Solidarithon 2025, notre équipe a travaillé à construire une réponse concrète : identifier ces enfants invisibles, aller les chercher, et les ramener vers l'école."<br><br>
+        "Nous sommes Marine, Antoine, Corentin et Matthieu. Dans les 35 prochaines minutes, nous allons vous emmener dans notre aventure — nos doutes, nos décisions, notre créativité, et la rencontre avec une culture radicalement différente de la nôtre."
+      </div>
+    </div>
+  </div>
+  <div class="tip">
+    <h4>💡 Conseils pour l'intro</h4>
+    <ul>
+      <li>Regarder le jury en face — pas ses notes. Répéter l'accroche jusqu'à la connaître par cœur</li>
+      <li>Parler lentement — le stress fait accélérer. Respirer avant de commencer</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SPEEDBOAT -->
+<section id="speedboat">
+  <div class="section-label">Partie 1 · 7 minutes · ~1min45 par personne</div>
+  <div class="section-title">Coaching — SpeedBoat</div>
+  <div class="section-subtitle">Outil de rétrospective visuelle · Le bateau = votre projet</div>
+
+  <div class="sb-grid">
+
+    <div class="sb-card wind">
+      <div class="stag m">Marine 🌊</div>
+      <div class="sb-icon wi">💨</div>
+      <h3>Le Vent — Ce qui nous a propulsés</h3>
+      <ul>
+        <li>La force de l'idée : mobiliser des <strong>visages connus</strong> de la communauté — les familles leur parlent franchement</li>
+        <li>Ce n'est pas un contrôle, c'est une <strong>conversation humaine</strong></li>
+        <li>Cohésion d'équipe : accord rapide sur les valeurs — solidarité, confiance, respect des familles</li>
+        <li>Clarté du brief UNICEF et soutien des intervenants IESEG</li>
+      </ul>
+    </div>
+
+    <div class="sb-card anchor">
+      <div class="stag a">Antoine 🔆</div>
+      <div class="sb-icon an">⚓</div>
+      <h3>Les Ancres — Ce qui nous a ralentis</h3>
+      <ul>
+        <li>Comment motiver des bénévoles <strong>sans les payer directement</strong> ? Long débat éthique sur les contreparties</li>
+        <li>La distance : travailler depuis la France sur un projet en Ouganda — chaque décision demandait un <strong>effort de décentration</strong></li>
+        <li>Est-ce qu'une bonne idée à Paris l'est aussi dans un village ougandais ? Pas toujours</li>
+      </ul>
+    </div>
+
+    <div class="sb-card island">
+      <div class="stag c">Corentin 💫</div>
+      <div class="sb-icon is">🏝️</div>
+      <h3>L'Île — Notre vision, notre objectif</h3>
+      <ul>
+        <li>Notre île : <strong>aucun enfant ougandais ne reste invisible</strong> au système scolaire</li>
+        <li>Objectif concret : <strong>500 enfants décrocheurs identifiés en 3 mois</strong></li>
+        <li>Taux de retour visé : <strong>70 % à 6 mois</strong></li>
+        <li>Grâce à un réseau de <strong>30 Veilleurs Communautaires</strong> formés et mandatés</li>
+      </ul>
+    </div>
+
+    <div class="sb-card rocks">
+      <div class="stag ma">Matthieu 🌿</div>
+      <div class="sb-icon ro">🪨</div>
+      <h3>Les Rochers — Risques identifiés</h3>
+      <ul>
+        <li>Dépendance au <strong>charisme des Veilleurs</strong> : si l'un abandonne, tout un réseau local s'effondre</li>
+        <li>Risque de <strong>stigmatisation des familles</strong> ciblées, perçues comme "mauvais parents"</li>
+        <li>Réponse : approche <strong>non-jugeante et confidentielle</strong> des visites à domicile</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="tip">
+    <h4>💡 Conseils SpeedBoat</h4>
+    <ul>
+      <li>Afficher le visuel SpeedBoat à l'écran — pointer chaque élément en parlant</li>
+      <li>"Ce qui nous a propulsés, c'est…" est plus vivant que "Le vent est…"</li>
+      <li>Transitions claires : "Je passe la parole à Antoine pour les ancres…"</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CREATIVITE -->
+<section id="creativite">
+  <div class="section-label">Partie 2 · 7 minutes · Format bande dessinée</div>
+  <div class="section-title">Créativité — Itinéraire des créatifs</div>
+  <div class="section-subtitle">Conte initiatique en 7 étapes · Évalué sur 20 points</div>
+
+  <div class="bd-wrap">
+
+    <div class="bd-p teal">
+      <div class="stag a" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Antoine 🔆</div>
+      <div class="bd-t">🏰 Situation de départ</div>
+      <div class="bd-em">😰😕🤔💭</div>
+      <p>Au début du Solidarithon, bonne volonté mais peu de méthode. La créativité ? <strong>Un mot vague, associé aux artistes, pas aux consultants.</strong> Marine voulait un plan. Antoine voulait innover. Corentin voulait comprendre. Matthieu voulait agir.</p>
+      <div class="bd-num">1</div>
+    </div>
+
+    <div class="bd-p ug">
+      <div class="stag c" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Corentin 💫</div>
+      <div class="bd-t">🎯 La mission</div>
+      <div class="bd-em">🌍✏️💡</div>
+      <p>Trouver une solution originale pour <strong>identifier et raccompagner vers l'école des enfants décrocheurs en Ouganda.</strong> Un défi humain, avec des contraintes éthiques, culturelles et logistiques énormes.</p>
+      <div class="bd-num">2</div>
+    </div>
+
+    <div class="bd-p jp">
+      <div class="stag m" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Marine 🌊</div>
+      <div class="bd-t">⚠️ Premières épreuves</div>
+      <p>On tournait en rond. <strong>On se censurait mutuellement sans le vouloir.</strong> Premières idées : campagnes classiques, affiches, solutions tech. Trop éloignées de la réalité ougandaise. Personne n'osait proposer quelque chose de trop différent.</p>
+      <div class="bd-num">3</div>
+    </div>
+
+    <div class="bd-p gr wide">
+      <div class="stag ma" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Matthieu 🌿</div>
+      <div class="bd-t">🧙 Les alliés & ressources</div>
+      <div class="bd-em">🤝🏘️📋✨</div>
+      <p>Le déclic : l'atelier de créativité. Au lieu de <strong>"comment toucher les familles ?"</strong>, on s'est demandé <strong>"qui a déjà leur confiance ?"</strong> — Les membres de leur propre communauté. C'est là que les Veilleurs Communautaires sont nés, brisant le modèle "ONG apporte une solution externe".</p>
+      <div class="bd-num">4</div>
+    </div>
+
+    <div class="bd-p jp">
+      <div class="stag a" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Antoine 🔆</div>
+      <div class="bd-t">💥 L'obstacle majeur</div>
+      <p>Comment motiver des bénévoles <strong>sans les payer directement ?</strong> Vraie tension dans l'équipe. Certains : les contreparties dépréciaient le geste solidaire. D'autres : ignorer la réalité économique des bénévoles était naïf.</p>
+      <div class="bd-num">5</div>
+    </div>
+
+    <div class="bd-p ink2 wide">
+      <div class="stag m" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Marine 🌊</div>
+      <div class="bd-t">🌈 La transformation créative</div>
+      <div class="bd-em">🔄💪🎨</div>
+      <p>On a repensé les contreparties comme une <strong>valorisation humaine</strong> : certificat UNICEF, formation certifiante en protection de l'enfance, reconnaissance publique dans le village. <strong>La contrepartie ne finance pas l'engagement — elle le grandit.</strong> Ce glissement conceptuel a tout changé.</p>
+      <div class="bd-num">6</div>
+    </div>
+
+    <div class="bd-p teal">
+      <div class="stag c" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Corentin 💫</div>
+      <div class="bd-t">🎉 Situation finale</div>
+      <div class="bd-em">🏆🌱</div>
+      <p>La créativité, c'est <strong>la capacité à changer d'angle quand le premier chemin est bloqué.</strong> Pas inventer à partir de rien — regarder ce qui existe déjà avec des yeux différents.</p>
+      <div class="bd-num">7</div>
+    </div>
+
+    <div class="bd-p ug">
+      <div class="stag ma" style="font-size:10px;padding:2px 8px;margin-bottom:8px;">Matthieu 🌿 — Phrase manifeste</div>
+      <div class="bd-t">✨ Notre manifeste</div>
+      <p style="font-family:'Playfair Display',serif;font-size:15px;color:#1A1A2E;font-style:italic;line-height:1.6;">"La créativité, pour nous, c'est faire confiance à l'évidence qu'on n'osait pas voir."</p>
+      <div class="bd-num">8</div>
+    </div>
+
+  </div>
+
+  <div class="script-box">
+    <h3>✏️ Conclusion live (~1 min)</h3>
+    <div class="sp-block">
+      <div class="sp-who a">Antoine 🔆</div>
+      <div class="sp-text"><em style="color:rgba(255,255,255,0.4);font-size:12px;">(à dire en live, face au jury)</em><br><br>"Les Veilleurs Communautaires existaient déjà dans les villages. Nous avons juste eu le courage de leur faire confiance. C'est ça, notre créativité : pas une invention — un regard."</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <h4>💡 Critères d'évaluation — 20 pts</h4>
+    <ul>
+      <li><strong>5 pts</strong> — Exprimer votre créativité : identifier et raconter des moments de créativité vécus</li>
+      <li><strong>5 pts</strong> — Lien créativité-impact : montrer comment la créativité a servi le projet solidaire</li>
+      <li><strong>5 pts</strong> — Support visuel créatif et clair : lisible, inventif, cohérent avec le message</li>
+      <li><strong>5 pts</strong> — Transformer des contraintes en opportunité : montrer concrètement comment une difficulté est devenue une ressource</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DIVERSITE -->
+<section id="diversite">
+  <div class="section-label">Partie 3 · 7 minutes</div>
+  <div class="section-title">Diversité Culturelle — Avatar Kenji Tanaka</div>
+  <div class="section-subtitle">Superviseur terrain japonais · Acteur du projet · Ni français, ni ougandais</div>
+
+  <div class="av-layout">
+    <div>
+      <div class="av-card">
+        <div class="av-portrait">🧑‍💼</div>
+        <div class="av-name">Kenji Tanaka</div>
+        <div class="av-role">Coordinateur ONG · 34 ans · Osaka 🇯🇵</div>
+        <div class="av-badge">Superviseur Veilleurs Communautaires</div>
+        <div class="av-stats">
+          <div class="st-box"><div class="st-label">Masculinité</div><div class="st-val">95/100</div><div class="st-bar"><div class="st-fill" style="width:95%"></div></div></div>
+          <div class="st-box"><div class="st-label">Évit. incertitude</div><div class="st-val">92/100</div><div class="st-bar"><div class="st-fill" style="width:92%"></div></div></div>
+          <div class="st-box"><div class="st-label">Contexte Hall</div><div class="st-val">Fort (58)</div><div class="st-bar"><div class="st-fill" style="width:58%"></div></div></div>
+          <div class="st-box"><div class="st-label">Diffus Tromp.</div><div class="st-val">17/100</div><div class="st-bar"><div class="st-fill" style="width:17%"></div></div></div>
+          <div class="st-box"><div class="st-label">Collectivisme</div><div class="st-val">Fort (46 ind.)</div><div class="st-bar"><div class="st-fill" style="width:54%"></div></div></div>
+          <div class="st-box"><div class="st-label">Dist. hiérarchique</div><div class="st-val">54/100</div><div class="st-bar"><div class="st-fill" style="width:54%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- ANTOINE : présente dimensions -->
+      <div class="stag a" style="margin-bottom:14px;">Antoine 🔆 — présente les dimensions culturelles</div>
+
+      <div class="dim-block">
+        <div class="dim-hd"><div class="dim-name">1. Masculinité très forte (95/100)</div><div class="dim-score">95</div></div>
+        <div class="dim-bar"><div class="dim-fill" style="width:95%"></div></div>
+        <div class="dim-sc">
+          <strong>🎬 Situation dans le projet</strong>
+          Dès son arrivée, Kenji distribue un tableau Excel avec KPIs précis et deadlines strictes. Il exige les 70 % de retour à l'école coûte que coûte. Il a du mal à accepter qu'une réunion sans objectif chiffré puisse avoir de la valeur.
+        </div>
+      </div>
+
+      <div class="dim-block">
+        <div class="dim-hd"><div class="dim-name">2. Fort évitement de l'incertitude (92/100)</div><div class="dim-score">92</div></div>
+        <div class="dim-bar"><div class="dim-fill" style="width:92%"></div></div>
+        <div class="dim-sc">
+          <strong>🎬 Situation dans le projet</strong>
+          Lors de la formation des Veilleurs, Kenji veut une fiche de procédure précise pour chaque cas de figure. Face à l'imprévisibilité ougandaise (visites annulées, familles injoignables), il ressent une forte anxiété que l'équipe locale ne comprend pas.
+        </div>
+      </div>
+
+      <!-- CORENTIN : illustre -->
+      <div class="stag c" style="margin:20px 0 14px;">Corentin 💫 — illustre les dimensions dans le projet</div>
+
+      <div class="dim-block">
+        <div class="dim-hd"><div class="dim-name">3. Communication à haut contexte (Fort — Hall)</div><div class="dim-score">58</div></div>
+        <div class="dim-bar"><div class="dim-fill" style="width:58%"></div></div>
+        <div class="dim-sc">
+          <strong>🎬 Scénario : L'email froid</strong>
+          Kenji envoie un bilan : "30 enfants sur 500 visés. Retard semaine 3. Corrective actions needed." Factuel, sans reconnaissance de l'effort. Les veilleurs, issus d'une culture relationnelle, vivent ça comme une humiliation. Leur engagement baisse. Kenji ne comprend pas pourquoi.
+        </div>
+      </div>
+
+      <div class="dim-block">
+        <div class="dim-hd"><div class="dim-name">4. Dimension très diffuse — Trompenaars (17/100)</div><div class="dim-score">17</div></div>
+        <div class="dim-bar"><div class="dim-fill" style="width:17%"></div></div>
+        <div class="dim-sc">
+          <strong>🎬 Scénario : La visite du dimanche</strong>
+          Une famille reçoit l'équipe spontanément un dimanche — bienvenue en culture polychronique. Pour Kenji, c'est une interruption de son planning. Il remet la conversation à lundi. La famille le ressent comme un rejet. Tension silencieuse.
+        </div>
+      </div>
+
+      <!-- MARINE : Barna -->
+      <div class="stag m" style="margin:20px 0 12px;">Marine 🌊 — obstacles de Barna + conclusion</div>
+
+      <div class="section-label" style="margin-bottom:10px;">Obstacles à la communication interculturelle — Modèle de Barna</div>
+
+      <div class="barna-grid">
+        <div class="barna-card">
+          <h4><span class="bdot"></span>Tolérance à l'ambiguïté <span style="font-size:10px;color:var(--japan);font-weight:700;display:block;margin-top:2px;">OBSTACLE PRINCIPAL</span></h4>
+          <p>Score 92 en contrôle de l'incertitude. Kenji ne supporte pas les engagements verbaux flottants, les délais non formalisés — qui sont la norme en Ouganda. Il cherche à standardiser là où la relation prime.</p>
+        </div>
+        <div class="barna-card">
+          <h4><span class="bdot"></span>Présupposés sur l'efficacité</h4>
+          <p>Kenji assume que efficacité = protocole + reporting + ponctualité. Il interprète le mode de travail oral et communautaire ougandais comme de la désorganisation — alors que c'est une logique culturelle cohérente.</p>
+        </div>
+        <div class="barna-card">
+          <h4><span class="bdot"></span>Non-verbal mal interprété</h4>
+          <p>Un chef de village qui hoche la tête = politesse, pas accord. Un sourire = gêne, pas validation. Kenji l'interprète comme un accord et se retrouve surpris du refus ultérieur.</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <h3>🌊 Conclusion Marine (~30 sec)</h3>
+        <div class="sp-block">
+          <div class="sp-who m">Marine 🌊</div>
+          <div class="sp-text">"Kenji nous a appris que l'efficacité sans relation n'est pas une solution. C'est lui qui, finalement, a le plus évolué pendant ce projet — apprenant à reconnaître l'effort avant de donner les chiffres, à accepter les réunions du dimanche. C'est ça, le décentrage culturel que le Solidarithon nous a appris à faire aussi, depuis la France."</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT -->
+<section id="script">
+  <div class="section-label">Guide de présentation</div>
+  <div class="section-title">Script complet · Qui dit quoi, quand</div>
+  <div class="section-subtitle">Répartition des 21 minutes de présentation (hors Q&A)</div>
+
+  <div class="script-box">
+    <h3>🎤 Intro — 2 min</h3>
+    <div class="timer">0:00 → 2:00</div>
+    <div class="sp-block">
+      <div class="sp-who a">Antoine 🔆</div>
+      <div class="sp-text">Accroche percutante + présentation équipe et projet</div>
+    </div>
+
+    <h3 style="margin-top:24px;">⚓ SpeedBoat — 7 min</h3>
+    <div class="timer">2:00 → 9:00</div>
+    <div class="sp-block">
+      <div class="sp-who m">Marine 🌊</div>
+      <div class="sp-text"><strong>Le Vent</strong> — "Ce qui nous a propulsés, c'est d'abord la force de l'idée : mobiliser des visages connus, plutôt que des étrangers. Les familles leur parlent franchement. Ce n'est pas un contrôle, c'est une conversation humaine. Le deuxième vent, c'est la cohésion de notre équipe : on s'est mis d'accord très vite sur les valeurs."</div>
+    </div>
+    <div class="sp-block">
+      <div class="sp-who a">Antoine 🔆</div>
+      <div class="sp-text"><strong>Les Ancres</strong> — "La première : comment motiver des bénévoles sans les payer directement ? La deuxième : la distance. À chaque décision, on devait se demander : est-ce que cette idée fonctionne vraiment dans ce contexte ?"</div>
+    </div>
+    <div class="sp-block">
+      <div class="sp-who c">Corentin 💫</div>
+      <div class="sp-text"><strong>L'Île</strong> — "Notre île : aucun enfant ougandais ne reste invisible au système scolaire. Concrètement : 500 enfants identifiés en 3 mois, 70 % de retour à l'école à 6 mois, grâce à 30 Veilleurs Communautaires."</div>
+    </div>
+    <div class="sp-block">
+      <div class="sp-who ma">Matthieu 🌿</div>
+      <div class="sp-text"><strong>Les Rochers</strong> — "Dépendance au charisme des Veilleurs — si l'un abandonne, c'est tout un réseau local qui s'effondre. Risque de stigmatisation des familles ciblées. Réponse : approche non-jugeante et confidentielle."</div>
+    </div>
+
+    <h3 style="margin-top:24px;">✏️ Itinéraire des Créatifs — 7 min</h3>
+    <div class="timer">9:00 → 16:00</div>
+    <div class="sp-block"><div class="sp-who a">Antoine 🔆</div><div class="sp-text"><strong>Panneau 1 — Situation de départ</strong></div></div>
+    <div class="sp-block"><div class="sp-who c">Corentin 💫</div><div class="sp-text"><strong>Panneau 2 — La mission</strong></div></div>
+    <div class="sp-block"><div class="sp-who m">Marine 🌊</div><div class="sp-text"><strong>Panneau 3 — Premières épreuves</strong></div></div>
+    <div class="sp-block"><div class="sp-who ma">Matthieu 🌿</div><div class="sp-text"><strong>Panneau 4 — Les alliés & ressources</strong></div></div>
+    <div class="sp-block"><div class="sp-who a">Antoine 🔆</div><div class="sp-text"><strong>Panneau 5 — L'obstacle majeur</strong></div></div>
+    <div class="sp-block"><div class="sp-who m">Marine 🌊</div><div class="sp-text"><strong>Panneau 6 — La transformation créative</strong></div></div>
+    <div class="sp-block"><div class="sp-who c">Corentin 💫</div><div class="sp-text"><strong>Panneau 7 — Situation finale</strong></div></div>
+    <div class="sp-block"><div class="sp-who ma">Matthieu 🌿</div><div class="sp-text"><strong>Panneau 8 — Phrase manifeste</strong> (à dire en live, face au jury)</div></div>
+    <div class="sp-block"><div class="sp-who a">Antoine 🔆</div><div class="sp-text"><strong>Conclusion live (~1 min)</strong> — "Les Veilleurs existaient déjà. Nous avons juste eu le courage de leur faire confiance."</div></div>
+
+    <h3 style="margin-top:24px;">🇯🇵 Diversité Culturelle — 7 min</h3>
+    <div class="timer">16:00 → 23:00</div>
+    <div class="sp-block"><div class="sp-who a">Antoine 🔆</div><div class="sp-text"><strong>Présentation Kenji + dimensions saillantes</strong> (masculinité 95, évitement incertitude 92…)</div></div>
+    <div class="sp-block"><div class="sp-who c">Corentin 💫</div><div class="sp-text"><strong>Illustrations concrètes dans le projet</strong> — L'email froid, la visite du dimanche → "Je passe la parole à Marine pour les obstacles de Barna."</div></div>
+    <div class="sp-block"><div class="sp-who m">Marine 🌊</div><div class="sp-text"><strong>Modèle de Barna + conclusion</strong> — 3 obstacles pour Kenji. "Kenji nous a appris que l'efficacité sans relation n'est pas une solution."</div></div>
+  </div>
+</section>
+
+<!-- Q&A -->
+<section id="qa">
+  <div class="section-label">Questions jury · 12 minutes</div>
+  <div class="section-title">Questions / Réponses probables</div>
+  <div class="section-subtitle">Toute l'équipe doit connaître ces réponses</div>
+
+  <div class="qa">
+    <div class="qa-q">❓ Pourquoi avoir choisi le Japon pour l'avatar ?</div>
+    <div class="qa-a">Le Japon présente un profil culturel extrêmement contrasté avec la culture ougandaise sur nos dimensions les plus sensibles : masculinité à 95, contrôle de l'incertitude à 92, communication à haut contexte, dimension diffuse à 17. Ces écarts créent des chocs culturels très illustrables dans notre projet concret. Et Kenji intervient comme superviseur/coordinateur — un acteur externe, pas un bénéficiaire.</div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">❓ En quoi Kenji est-il différent d'un Français dans ce projet ?</div>
+    <div class="qa-a">La France a un score de masculinité de 43 contre 95 pour le Japon — Kenji est bien plus orienté performance et objectifs. Sur la dimension diffuse : France à 71 vs Japon à 17 — Kenji entremêle vie pro et perso de façon totale. La vraie différence : pour lui, une relation professionnelle engage la personne entière, pas juste son rôle.</div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">❓ Comment Kenji s'adapte-t-il au fil du projet ?</div>
+    <div class="qa-a">Progressivement, il apprend que la confiance précède la tâche en culture ougandaise. Il adapte ses emails pour inclure d'abord une reconnaissance de l'effort avant les chiffres. Il accepte les réunions informelles du dimanche comme des opportunités relationnelles. C'est une transformation consciente, typique du décentrage culturel — que le Solidarithon nous a appris à faire aussi.</div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">❓ Quelle était vraiment votre idée originale ?</div>
+    <div class="qa-a">L'idée vraiment originale, ce n'est pas les Veilleurs Communautaires en tant que concept — c'est le système de valorisation qui les accompagne. Transformer les contreparties en opportunités de vie durables (formation certifiante, certificat UNICEF, reconnaissance publique) plutôt qu'en compensation financière. Ce retournement conceptuel est le cœur de notre créativité.</div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">❓ Comment avez-vous transformé une contrainte en opportunité ?</div>
+    <div class="qa-a">La contrainte : on ne peut pas payer les bénévoles sans mercantiliser le lien solidaire. L'opportunité : si l'argent ne peut pas être la contrepartie, alors la contrepartie doit valoir plus que de l'argent. D'où la formation certifiante en protection de l'enfance qui transforme le bénévolat en tremplin professionnel. La contrainte nous a forcés à penser plus grand.</div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-q">❓ Quelle a été votre plus grande ancre ?</div>
+    <div class="qa-a">La distance cognitive entre notre contexte (France, IESEG) et le terrain (Ouganda, villages ruraux). À chaque décision : "est-ce que cette idée fonctionne vraiment là-bas ou est-on en train de plaquer nos références ?" Ce travail de décentration constant a ralenti notre processus mais a amélioré nos décisions.</div>
+  </div>
+
+  <div class="tip">
+    <h4>💡 Pendant les questions jury</h4>
+    <ul>
+      <li>Toute l'équipe reste attentive — valider les réponses de vos coéquipiers d'un signe de tête</li>
+      <li>Si vous ne savez pas : "C'est une question pertinente. Nous avions étudié l'angle X mais vous soulevez quelque chose que nous n'avions pas pleinement anticipé." — Ne paniquez jamais</li>
+      <li>Ne présentez jamais les modèles (Hofstede, Hall, Trompenaars, Barna) de façon théorique — toujours partir du comportement de Kenji, puis nommer la dimension</li>
+    </ul>
+  </div>
+</section>
+
+<footer style="text-align:center;padding:36px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:32px;">
+  Solidarithon 2025 · IESEG · Marine 🌊 · Antoine 🔆 · Corentin 💫 · Matthieu 🌿
+</footer>
+
+<script>
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  });
+</script>
+
+</body>
+</html>
